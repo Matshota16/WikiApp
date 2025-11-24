@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="8dp"
+    android:background="#111827">
+
+    <ImageView
+        android:id="@+id/ivAvatarComentario"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:scaleType="centerCrop"
+        android:backgroundTint="#60A5FA"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/baseline_account_circle_24"
+        app:tint="@android:color/white"
+        android:contentDescription="Avatar del usuario" />
+
+    <TextView
+        android:id="@+id/tvAutorComentario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/ivAvatarComentario"
+        app:layout_constraintTop_toTopOf="@id/ivAvatarComentario"
+        app:layout_constraintEnd_toStartOf="@id/tvFechaComentario"
+        tools:text="UsuarioMetroid" />
+
+    <TextView
+        android:id="@+id/tvFechaComentario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#9CA3AF"
+        android:textSize="12sp"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBaseline_toBaselineOf="@id/tvAutorComentario"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Hace 5m" />
+
+    <TextView
+        android:id="@+id/tvContenidoComentario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="#E5E7EB"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/ivAvatarComentario"
+        app:layout_constraintStart_toStartOf="@id/tvAutorComentario"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="¡Gracias por la info! Lo acabo de encontrar, esa pared es muy engañosa." />
+
+    <TextView
+        android:id="@+id/tvLikesComentario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="#9CA3AF"
+        android:textSize="12sp"
+        android:drawableTint="#9CA3AF"
+        android:drawablePadding="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvContenidoComentario"
+        app:layout_constraintStart_toStartOf="@id/tvContenidoComentario"
+        tools:text="15" />
+
+    <TextView
+        android:id="@+id/btnResponderComentario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="Responder"
+        android:textColor="#9CA3AF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBaseline_toBaselineOf="@id/tvLikesComentario"
+        app:layout_constraintStart_toEndOf="@id/tvLikesComentario" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="8dp"
+        android:background="#374151"
+        app:layout_constraintTop_toBottomOf="@id/tvLikesComentario"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

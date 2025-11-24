@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="#1F2937"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Imagen o Icono del Enemigo (Placeholder) -->
+        <ImageView
+            android:id="@+id/imageViewEnemigoIcono"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:tint="@android:color/white"
+            android:contentDescription="Icono de Enemigo" />
+
+        <!-- Nombre del Enemigo -->
+        <TextView
+            android:id="@+id/txtNombreEnemigo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/imageViewEnemigoIcono"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Guardián de Cuernos" />
+
+        <!-- Nivel de Dificultad -->
+        <TextView
+            android:id="@+id/txtDificultadEnemigo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:textColor="#FBBF24"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/txtNombreEnemigo"
+            app:layout_constraintStart_toEndOf="@id/imageViewEnemigoIcono"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Dificultad: 3 / Elite" />
+
+        <!-- Separador -->
+        <View
+            android:id="@+id/separator"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="#374151"
+            app:layout_constraintTop_toBottomOf="@id/imageViewEnemigoIcono"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Descripción del Enemigo -->
+        <TextView
+            android:id="@+id/txtDescripcionEnemigo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="#E5E7EB"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/separator"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Un bicho grande, lento y con armadura pesada. Suele aparecer en zonas de alto nivel de daño, requiriendo estrategia para ser derrotado." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

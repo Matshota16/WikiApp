@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inicioFragment">
+
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="com.example.wikiver01.InicioFragment"
+        android:label="Juegos"
+        tools:layout="@layout/fragment_inicio">
+        <action
+            android:id="@+id/action_inicioFragment_to_juegosFragment"
+            app:destination="@id/juegosFragment" />
+        <action
+            android:id="@+id/action_juegosFragment_to_detalleJuegoFragment"
+            app:destination="@id/detalleJuegoFragment" />
+        <action
+            android:id="@+id/action_inicioFragment_to_usuariosFragment"
+            app:destination="@id/usuariosFragment" />
+        <action
+            android:id="@+id/action_inicioFragment_to_detalleUsuariosFragment"
+            app:destination="@id/detalleUsuariosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/juegosFragment"
+        android:name="com.example.wikiver01.JuegosFragment"
+        android:label="Juegos"
+        tools:layout="@layout/fragment_juegos">
+        <action
+            android:id="@+id/action_juegosFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_juegosFragment_to_detalleJuegoFragment"
+            app:destination="@id/detalleJuegoFragment" />
+        <action
+            android:id="@+id/action_juegosFragment_to_mapasFragment"
+            app:destination="@id/mapasFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/usuariosFragment"
+        android:name="com.example.wikiver01.UsuariosFragment"
+        android:label="IniciarSesion"
+        tools:layout="@layout/fragment_usuarios">
+        <action
+            android:id="@+id/action_usuariosFragment_to_juegosFragment"
+            app:destination="@id/juegosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mapasFragment"
+        android:name="com.example.wikiver01.MapasFragment"
+        android:label="mapa"
+        tools:layout="@layout/fragment_mapas">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleUsuariosFragment"
+        android:name="com.example.wikiver01.DetalleUsuariosFragment"
+        android:label="Informacion Usuario"
+        tools:layout="@layout/fragment_detalle_usuarios">
+        <action
+            android:id="@+id/action_detalleUsuariosFragment_to_juegosFragment"
+            app:destination="@id/juegosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleJuegoFragment"
+        android:name="com.example.wikiver01.DetalleJuegoFragment"
+        android:label="Detalle del Juego"
+        tools:layout="@layout/fragment_detalle_juego">
+        <action
+            android:id="@+id/action_juegosFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_detalleJuegoFragment_to_itemsJuegoFragment"
+            app:destination="@id/itemsJuegoFragment" />
+        <argument
+            android:name="idJuego"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_detalleJuegoFragment_to_comunidadJuegoFragment"
+            app:destination="@id/comunidadJuegoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/comunidadJuegoFragment"
+        android:name="com.example.wikiver01.ComunidadJuegoFragment"
+        android:label="Comunidad"
+        tools:layout="@layout/fragment_comunidad_juego"/>
+    <action
+        android:id="@+id/action_juegosFragment_to_inicioFragment"
+        app:destination="@id/inicioFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_itemsJuegoFragment"
+        app:destination="@id/itemsJuegoFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_comunidadJuegoFragment"
+        app:destination="@id/comunidadJuegoFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_comentarioComunidadJuegoFragment"
+        app:destination="@id/comentarioComunidadJuegoFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_editarPublicacionFragment"
+        app:destination="@id/editarPublicacionFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_publicarFragment"
+        app:destination="@id/publicarFragment" />
+    <argument
+        android:name="idJuego"
+        app:argType="integer" />
+
+    <fragment
+        android:id="@+id/publicarFragment"
+        android:name="com.example.wikiver01.PublicarFragment"
+        android:label="Publicacion"
+        tools:layout="@layout/fragment_publicar"/>
+    <argument
+        android:name="idComunidad"
+        app:argType="integer" />
+
+    <fragment
+        android:id="@+id/editarPublicacionFragment"
+        android:name="com.example.wikiver01.EditarPublicacionFragment"
+        android:label="EditarP"
+        tools:layout="@layout/fragment_editar_publicacion"/>
+    <argument
+        android:name="idPublicacion"
+        app:argType="integer" />
+    <argument
+        android:name="contenidoActual"
+        app:argType="string" />
+
+
+
+    <fragment
+        android:id="@+id/comentarioComunidadJuegoFragment"
+        android:name="com.example.wikiver01.ComentarioComunidadJuegoFragment"
+        android:label="Comunidad"
+        tools:layout="@layout/fragment_comunidad_juego"/>
+    <action
+        android:id="@+id/action_comentarioComunidadJuegoFragment_to_itemsJuegoFragment"
+        app:destination="@id/itemsJuegoFragment" />
+    <action
+        android:id="@+id/action_comentarioComunidadJuegoFragment_to_comunidadJuegoFragment"
+        app:destination="@id/comunidadJuegoFragment" />
+    <argument
+        android:name="idPublicacion"
+        app:argType="integer" />
+
+    <fragment
+        android:id="@+id/itemsJuegoFragment"
+        android:name="com.example.wikiver01.DatosJuegoFragment"
+        android:label="Items del Juego"
+        tools:layout="@layout/fragment_items_juego">
+        <action
+            android:id="@+id/action_juegosFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_itemsJuegoFragment_to_comunidadJuegoFragment"
+            app:destination="@id/comunidadJuegoFragment" />
+        <argument
+            android:name="idJuego"
+            app:argType="integer" />
+    </fragment>
+</navigation>

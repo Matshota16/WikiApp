@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="8dp"
+    app:strokeColor="@color/material_dynamic_primary70"
+    app:strokeWidth="1dp"
+    app:cardBackgroundColor="#2DD4BF"
+    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- CONTENEDOR HORIZONTAL: ICONO + NOMBRE/TIPO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <!-- ICONO DEL ÍTEM -->
+            <ImageView
+                android:id="@+id/imageViewItemIcon"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="16dp"
+                android:scaleType="centerCrop"
+                android:background="#1D1B20"
+                app:tint="#FFFFFF"
+                android:contentDescription="Icono del Ítem" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtNombreItem"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre del Ítem"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:textColor="#1D1B20"
+                    android:layout_marginBottom="2dp"
+                    tools:text="Fragmento de Máscara" />
+
+                <TextView
+                    android:id="@+id/txtTipoItem"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tipo de Ítem"
+                    android:textSize="14sp"
+                    android:textStyle="italic"
+                    android:textColor="#1D1B20"
+                    tools:text="Mejora Permanente" />
+            </LinearLayout>
+
+        </LinearLayout>
+        <!-- FIN DEL CONTENEDOR HORIZONTAL -->
+
+        <LinearLayout
+            android:id="@+id/layoutAtributos"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_atributos"
+            android:padding="8dp" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

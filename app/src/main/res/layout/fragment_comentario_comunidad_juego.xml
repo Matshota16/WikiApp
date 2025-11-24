@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111827"
+    tools:context=".ComentarioComunidadJuegoFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/publicacionInfoContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="#1F2937"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvJuegoZona"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#60A5FA"
+            android:textSize="12sp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="HOLLOW KNIGHT | Sendero Verde" />
+
+        <TextView
+            android:id="@+id/tvEtiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:textColor="@android:color/white"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Secreto"
+            android:backgroundTint="#80CBC4"/>
+
+        <TextView
+            android:id="@+id/tvTituloPublicacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/tvJuegoZona"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Ubicación del Fragmento de Máscara #4" />
+
+        <TextView
+            android:id="@+id/tvDescripcion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#E5E7EB"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/tvTituloPublicacion"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="Se encuentra detrás de una pared ilusoria en el túnel superior, cerca de la entrada a Fungal Wastes." />
+
+        <TextView
+            android:id="@+id/tvAutor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#9CA3AF"
+            android:textSize="12sp"
+            android:drawableTint="#9CA3AF"
+            android:drawablePadding="4dp"
+            app:drawableStartCompat="@drawable/baseline_account_circle_24"
+            app:layout_constraintTop_toBottomOf="@id/tvDescripcion"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="KnightFanatic97" />
+
+        <TextView
+            android:id="@+id/tvComentarios"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#9CA3AF"
+            android:textSize="12sp"
+            android:drawableTint="#9CA3AF"
+            android:drawablePadding="4dp"
+            app:drawableStartCompat="@drawable/outline_comment_24"
+            app:layout_constraintTop_toTopOf="@id/tvAutor"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="87" />
+
+        <TextView
+            android:id="@+id/tvLikes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#9CA3AF"
+            android:textSize="12sp"
+            android:drawableTint="#9CA3AF"
+            android:drawablePadding="4dp"
+            android:layout_marginEnd="16dp"
+            app:drawableStartCompat="@drawable/outline_comment_24"
+            app:layout_constraintTop_toTopOf="@id/tvAutor"
+            app:layout_constraintEnd_toStartOf="@id/tvComentarios"
+            tools:text="452" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:background="#374151"
+            app:layout_constraintTop_toBottomOf="@id/tvAutor"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerComentarios"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/publicacionInfoContainer"
+        app:layout_constraintBottom_toTopOf="@id/comentarBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_comentario_card"
+        android:paddingTop="8dp"
+        android:clipToPadding="false"/>
+
+    <LinearLayout
+        android:id="@+id/comentarBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#1F2937"
+        android:gravity="center_vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/etComentario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Escribe un comentario..."
+            android:textColorHint="#9CA3AF"
+            android:textColor="@android:color/white"
+            android:padding="10dp"
+            android:layout_marginEnd="8dp"
+            android:minHeight="48dp"
+            android:autofillHints=""
+            android:inputType="textMultiLine"/>
+
+        <ImageButton
+            android:id="@+id/btnEnviarComentario"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Enviar comentario"
+            android:backgroundTint="#60A5FA"
+            android:padding="12dp"
+            app:tint="@android:color/white" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
