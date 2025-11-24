@@ -22,9 +22,6 @@ public class Enemigo implements MetroidvaniaData {
     @SerializedName("niveldificultad")
     private int niveldificultad;
 
-    // --- Constructores ---
-
-    // Constructor completo (útil para pruebas o inicialización)
     public Enemigo(int idenemigos, int idjuego, String nombre, String descripcion, int niveldificultad) {
         this.idenemigos = idenemigos;
         this.idjuego = idjuego;
@@ -33,13 +30,9 @@ public class Enemigo implements MetroidvaniaData {
         this.niveldificultad = niveldificultad;
     }
 
-    // Constructor vacío (Necesario para Retrofit/Gson)
     public Enemigo() {
     }
 
-    // --- Getters y Setters ---
-
-    // Métodos requeridos por la interfaz MetroidvaniaData
     @Override
     public String getNombre() {
         return nombre;
@@ -63,7 +56,6 @@ public class Enemigo implements MetroidvaniaData {
         return niveldificultad;
     }
 
-    // Setters
     public void setIdenemigos(int idenemigos) {
         this.idenemigos = idenemigos;
     }

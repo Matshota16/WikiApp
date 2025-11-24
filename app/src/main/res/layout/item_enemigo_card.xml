@@ -16,7 +16,6 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- Imagen o Icono del Enemigo (Placeholder) -->
         <ImageView
             android:id="@+id/imageViewEnemigoIcono"
             android:layout_width="64dp"
@@ -27,7 +26,6 @@
             app:tint="@android:color/white"
             android:contentDescription="Icono de Enemigo" />
 
-        <!-- Nombre del Enemigo -->
         <TextView
             android:id="@+id/txtNombreEnemigo"
             android:layout_width="0dp"
@@ -40,8 +38,7 @@
             app:layout_constraintStart_toEndOf="@id/imageViewEnemigoIcono"
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="Guardián de Cuernos" />
-
-        <!-- Nivel de Dificultad -->
+        +
         <TextView
             android:id="@+id/txtDificultadEnemigo"
             android:layout_width="0dp"
@@ -55,7 +52,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="Dificultad: 3 / Elite" />
 
-        <!-- Separador -->
         <View
             android:id="@+id/separator"
             android:layout_width="0dp"
@@ -66,7 +62,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Descripción del Enemigo -->
         <TextView
             android:id="@+id/txtDescripcionEnemigo"
             android:layout_width="0dp"

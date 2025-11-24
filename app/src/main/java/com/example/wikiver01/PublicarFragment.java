@@ -60,11 +60,9 @@ public class PublicarFragment extends Fragment {
 
         btnPublicar.setOnClickListener(v -> {
 
-            // Obtener valores EN EL CLICK
             String tituloP = etTituloPublicacion.getText().toString().trim();
             String contenidoP = etContenidoPublicacion.getText().toString().trim();
 
-            // VALIDACIONES
             if (tituloP.isEmpty()) {
                 etTituloPublicacion.setError("El título es obligatorio");
                 return;
@@ -75,7 +73,6 @@ public class PublicarFragment extends Fragment {
                 return;
             }
 
-            // Consumir API
             WikiApiInterface api = RetrofitCliente.obtener().create(WikiApiInterface.class);
             Call<Publicacion> call = api.publicar(idusuario, idComunidad, tituloP, contenidoP);
 

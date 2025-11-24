@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="#111827">
 
-    <!-- CONTENEDOR PRINCIPAL DEL FORMULARIO -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/formContainer"
         android:layout_width="0dp"
@@ -16,7 +15,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Comunidad -->
         <TextView
             android:id="@+id/tvTituloLabel"
             android:layout_width="wrap_content"
@@ -43,7 +41,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
-        <!-- Contenido -->
         <TextView
             android:id="@+id/tvContenidoLabel"
             android:layout_width="wrap_content"
@@ -73,7 +70,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- BOTÓN PUBLICAR -->
     <Button
         android:id="@+id/btnPublicar"
         android:layout_width="0dp"

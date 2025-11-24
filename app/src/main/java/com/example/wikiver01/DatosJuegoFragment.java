@@ -20,12 +20,12 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.wikiver01.adapters.DatosAdapter; // Usamos el adaptador genérico
+import com.example.wikiver01.adapters.DatosAdapter;
 import com.example.wikiver01.api.RetrofitCliente;
 import com.example.wikiver01.api.WikiApiInterface;
 import com.example.wikiver01.modelos.Enemigo;
 import com.example.wikiver01.modelos.ItemJuego;
-import com.example.wikiver01.modelos.MetroidvaniaData; // Usamos la interfaz base
+import com.example.wikiver01.modelos.MetroidvaniaData;
 import com.example.wikiver01.modelos.Mision;
 import com.example.wikiver01.modelos.Zonas;
 

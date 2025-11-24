@@ -7,13 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <!--
-        El NavHostFragment es el contenedor que gestionará el inflado de los Fragments.
-        Este elemento reemplaza al RecyclerView que teníamos previamente en esta Activity.
 
-        - app:navGraph: Apunta al archivo nav_graph.xml que define la navegación.
-        - app:defaultNavHost: Establecido a true para que intercepte el botón Atrás del sistema.
-    -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"
         android:name="androidx.navigation.fragment.NavHostFragment"
