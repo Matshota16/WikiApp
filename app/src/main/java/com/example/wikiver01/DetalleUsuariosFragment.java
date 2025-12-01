@@ -37,6 +37,7 @@ public class DetalleUsuariosFragment extends Fragment {
     private MaterialTextView tvIdUsuario, tvEmail;
     private MaterialButton btnCerrarSesion;
     private ImageButton btnVerInicioIcon;
+    private ImageButton btnIniciarSesion, btnJuegos;
     private RecyclerView recyclerMisPublicaciones;
     private com.example.wikiver01.adaptadores.PublicacionAdapter adapter;
 
@@ -67,6 +68,7 @@ public class DetalleUsuariosFragment extends Fragment {
         tvIdUsuario = view.findViewById(R.id.tvIdUsuario);
         tvEmail = view.findViewById(R.id.tvEmail);
         btnVerInicioIcon = view.findViewById(R.id.btnVerInicioIcon);
+        btnJuegos = view.findViewById(R.id.btnJuegos);
         btnCerrarSesion = view.findViewById(R.id.btnCerrarSesion);
         recyclerMisPublicaciones = view.findViewById(R.id.recyclerMisPublicaciones);
 
@@ -77,8 +79,15 @@ public class DetalleUsuariosFragment extends Fragment {
         adapter = new com.example.wikiver01.adaptadores.PublicacionAdapter(requireContext(), listaPublicaciones);
         recyclerMisPublicaciones.setAdapter(adapter);
 
+        btnJuegos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Navigation.findNavController(v).navigate(R.id.action_detalleUsuariosFragment_to_juegosFragment);
+            }
+        });
+
         btnVerInicioIcon.setOnClickListener(v -> {
-            Navigation.findNavController(v).navigate(R.id.action_juegosFragment_to_inicioFragment);
+            Navigation.findNavController(v).navigate(R.id.action_detalleUsuariosFragment_to_inicioFragment);
         });
 
         btnCerrarSesion.setOnClickListener(v -> {
@@ -93,7 +102,7 @@ public class DetalleUsuariosFragment extends Fragment {
     private void mostrarPublicacionesUsuario(int id) {
 
         WikiApiInterface api = RetrofitCliente.obtener().create(WikiApiInterface.class);
-        Call<List<Publicacion>> call1 = api.obtenerPublicacionDeComunidadPorId(id);
+        Call<List<Publicacion>> call1 = api.publicacionesPorUsuario(id);
 
         call1.enqueue(new Callback<List<Publicacion>>() {
             @Override

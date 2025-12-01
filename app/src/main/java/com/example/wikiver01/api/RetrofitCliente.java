@@ -18,7 +18,7 @@ public class RetrofitCliente {
                     .build();
 
             instancia = new Retrofit.Builder()
-                    .baseUrl("http:/192.168.1.71:8000/")
+                    .baseUrl("http:/172.16.23.91:8000/")
                     .client(cliente)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();

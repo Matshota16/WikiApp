@@ -42,7 +42,7 @@ public class JuegosFragment extends Fragment {
     private static final String TAG = "JuegosFragment";
 
     private RecyclerView recyclerView;
-    private ImageView btnIrInicio, btnRegresar;
+    private ImageView btnIrInicio, btnRegresar, btnVerInicioIcon, btnIniciarSesion;
     private JuegosAdapter adapter;
     private ProgressBar progressBar;
 
@@ -66,6 +66,8 @@ public class JuegosFragment extends Fragment {
         progressBar = view.findViewById(R.id.progressBarCarga);
         btnIrInicio = view.findViewById(R.id.btnIrInicio);
         btnRegresar = view.findViewById(R.id.btnRegresar);
+        btnVerInicioIcon = view.findViewById(R.id.btnVerInicioIcon);
+        btnIniciarSesion = view.findViewById(R.id.btnIniciarSesion);
 
         SharedPreferences sp = getActivity().getSharedPreferences("Usuario", MODE_PRIVATE);
         int idusuario = sp.getInt("idUsuario", -1);
@@ -76,8 +78,22 @@ public class JuegosFragment extends Fragment {
                 Navigation.findNavController(v).navigate(R.id.action_juegosFragment_to_inicioFragment);
         });
 
+        btnIniciarSesion.setOnClickListener(v -> {
+            if (email.isEmpty()){
+                Toast.makeText(getContext(), "No se a iniciado sesion", Toast.LENGTH_LONG).show();
+                Navigation.findNavController(v).navigate(R.id.action_juegosFragment_to_usuariosFragment);
+            } else {
+                Navigation.findNavController(v).navigate(R.id.action_juegosFragment_to_detalleUsuariosFragment);
+            }
+
+        });
+
         btnRegresar.setOnClickListener(v -> {
             Navigation.findNavController(v).popBackStack();
+        });
+
+        btnVerInicioIcon.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_juegosFragment_to_inicioFragment);
         });
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));

@@ -44,8 +44,8 @@ public class ComunidadJuegoFragment extends Fragment {
     private int idJuego;
     private TextView txtTituloNavbar, tvNombreJuegoComunidad, tvNumeroDeUsuarios, tvNumeroDePublicaciones;
     private ImageView btnIniciarSesion, btnRegresar;
-    private ImageButton btnIrInicio;
-    private Button btnVerItems, btnVerComunidad, btnPublicar;
+    private ImageButton btnIrInicio, btnPublicar;
+    private Button btnVerItems, btnVerComunidad, btnVerMapas;
     private RecyclerView recyclerView;
     private PublicacionAdapter adapter;
     private ProgressBar progressBar;
@@ -80,6 +80,7 @@ public class ComunidadJuegoFragment extends Fragment {
         btnPublicar = view.findViewById(R.id.btnPublicar);
         btnRegresar = view.findViewById(R.id.btnRegresar);
         btnVerItems = view.findViewById(R.id.btnVerItems);
+        btnVerMapas = view.findViewById(R.id.btnVerMapas);
         btnVerComunidad = view.findViewById(R.id.btnVerComunidad);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -106,6 +107,10 @@ public class ComunidadJuegoFragment extends Fragment {
             Bundle args = new Bundle();
             args.putInt("idJuego", idJuego);
             Navigation.findNavController(v).navigate(R.id.action_comunidadJuegoFragment_to_itemsJuegoFragment, args);
+        });
+
+        btnVerMapas.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_comunidadJuegoFragment_to_mapasFragment);
         });
 
         if (getArguments() != null) {

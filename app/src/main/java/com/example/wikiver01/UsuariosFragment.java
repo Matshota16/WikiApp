@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -37,12 +38,14 @@ import retrofit2.Response;
 
 public class UsuariosFragment extends Fragment {
 
-    private TextView tvTitle;
+    private TextView tvTitle, tvRegister;
 
     private TextInputLayout tilEmail, tilPassword;
 
     private TextInputEditText idEmail, idPassword;
     private Button btnLogin;
+
+    private ImageButton btnIniciarSesion, btnJuegos, btnVerInicioIcon;
 
 
 
@@ -65,18 +68,39 @@ public class UsuariosFragment extends Fragment {
         tilPassword = view.findViewById(R.id.tilPassword);
         idEmail = view.findViewById(R.id.idEmail);
         idPassword = view.findViewById(R.id.idPassword);
+        tvRegister = view.findViewById(R.id.tvRegister);
+
+        btnVerInicioIcon = view.findViewById(R.id.btnVerInicioIcon);
+        btnJuegos = view.findViewById(R.id.btnJuegos);
 
         btnLogin = view.findViewById(R.id.btnLogin);
 
+        btnJuegos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Navigation.findNavController(v).navigate(R.id.action_usuariosFragment_to_juegosFragment);
+            }
+        });
+
+        btnVerInicioIcon.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_usuariosFragment_to_inicioFragment);
+        });
+
         RequestQueue queue = Volley.newRequestQueue(getContext());
+
+        tvRegister.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.action_usuariosFragment_to_registroFragment)
+        );
+
 
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 iniciarSesion();
-                Navigation.findNavController(v).navigate(R.id.action_usuariosFragment_to_juegosFragment);
+                Navigation.findNavController(v).navigate(R.id.action_usuariosFragment_to_inicioFragment);
             }
         });
+
     }
     private void iniciarSesion() {
         String email = idEmail.getText().toString();

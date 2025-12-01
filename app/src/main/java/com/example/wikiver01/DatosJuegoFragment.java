@@ -43,7 +43,7 @@ public class DatosJuegoFragment extends Fragment {
     private RecyclerView recyclerView;
     private DatosAdapter adapter;
     private int idJuegoActual = -1;
-    private Button btnTagItems, btnTagEnemigos, btnTagZonas, btnTagMision;
+    private Button btnTagItems, btnTagEnemigos, btnTagZonas, btnTagMision, btnVerMapas;
     private ImageView btnRegresar;
     private ImageButton btnIrInicio;
     private TextView tvTituloNavbar;
@@ -68,6 +68,7 @@ public class DatosJuegoFragment extends Fragment {
         btnRegresar = view.findViewById(R.id.btnRegresar);
         btnVerItems = view.findViewById(R.id.btnVerItems);
         btnVerComunidad = view.findViewById(R.id.btnVerComunidad);
+        btnVerMapas = view.findViewById(R.id.btnVerMapas);
 
         recyclerView = view.findViewById(R.id.recyclerItems);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -91,18 +92,14 @@ public class DatosJuegoFragment extends Fragment {
             Navigation.findNavController(v).popBackStack();
         });
 
-
-        btnVerItems.setOnClickListener(v -> {
-            Bundle args = new Bundle();
-            args.putInt("idJuego", idJuego);
-            Navigation.findNavController(v).navigate(R.id.action_detalleJuegoFragment_to_itemsJuegoFragment, args);
-        });
-
-
         btnVerComunidad.setOnClickListener(v -> {
             Bundle args = new Bundle();
             args.putInt("idJuego", idJuego);
             Navigation.findNavController(v).navigate(R.id.action_itemsJuegoFragment_to_comunidadJuegoFragment, args);
+        });
+
+        btnVerMapas.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_itemsJuegoFragment_to_mapasFragment);
         });
 
         if (getArguments() != null) {

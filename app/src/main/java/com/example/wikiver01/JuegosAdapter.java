@@ -56,18 +56,6 @@ public class JuegosAdapter extends RecyclerView.Adapter<JuegosAdapter.JuegoViewH
             Navigation.findNavController(v)
                     .navigate(R.id.action_juegosFragment_to_detalleJuegoFragment, args);
         });
-        holder.btnRegresar.setOnClickListener(v -> {
-            Bundle args = new Bundle();
-            args.putInt("idJuego", juego.getIdJuego());
-            Navigation.findNavController(v)
-                    .navigate(R.id.action_juegosFragment_to_detalleJuegoFragment, args);
-        });
-        holder.btnDetalleJuego.setOnClickListener(v -> {
-            Bundle args = new Bundle();
-            args.putInt("idJuego", juego.getIdJuego());
-            Navigation.findNavController(v)
-                    .navigate(R.id.action_juegosFragment_to_detalleJuegoFragment, args);
-        });
     }
 
     @Override
@@ -83,7 +71,6 @@ public class JuegosAdapter extends RecyclerView.Adapter<JuegosAdapter.JuegoViewH
     static class JuegoViewHolder extends RecyclerView.ViewHolder {
         ImageView imageIcono;
         TextView textNombre, textGenero, textPlataforma, textId;
-        ImageButton btnRegresar, btnDetalleJuego;
 
         public JuegoViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -91,8 +78,6 @@ public class JuegosAdapter extends RecyclerView.Adapter<JuegosAdapter.JuegoViewH
             textNombre = itemView.findViewById(R.id.textViewNombre);
             textGenero = itemView.findViewById(R.id.textViewGenero);
             textPlataforma = itemView.findViewById(R.id.textViewPlataforma);
-            btnRegresar = itemView.findViewById(R.id.btnRegresar);
-            btnDetalleJuego = itemView.findViewById(R.id.btnDetalleJuego);
             //textId = itemView.findViewById(R.id.textViewId);
         }
     }

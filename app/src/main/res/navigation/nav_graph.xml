@@ -38,6 +38,12 @@
         <action
             android:id="@+id/action_juegosFragment_to_mapasFragment"
             app:destination="@id/mapasFragment" />
+        <action
+            android:id="@+id/action_juegosFragment_to_usuariosFragment"
+            app:destination="@id/usuariosFragment" />
+        <action
+            android:id="@+id/action_juegosFragment_to_detalleUsuariosFragment"
+            app:destination="@id/detalleUsuariosFragment" />
     </fragment>
 
     <fragment
@@ -46,7 +52,29 @@
         android:label="IniciarSesion"
         tools:layout="@layout/fragment_usuarios">
         <action
+            android:id="@+id/action_usuariosFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
             android:id="@+id/action_usuariosFragment_to_juegosFragment"
+            app:destination="@id/juegosFragment" />
+        <action
+            android:id="@+id/action_usuariosFragment_to_registroFragment"
+            app:destination="@id/registroFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="com.example.wikiver01.RegistroFragment"
+        android:label="Registrarse"
+        tools:layout="@layout/fragment_registro">
+        <action
+            android:id="@+id/action_registroFragment_to_loginFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_registroFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_registroFragment_to_juegosFragment"
             app:destination="@id/juegosFragment" />
     </fragment>
 
@@ -55,7 +83,15 @@
         android:name="com.example.wikiver01.MapasFragment"
         android:label="mapa"
         tools:layout="@layout/fragment_mapas">
-
+        <action
+            android:id="@+id/action_mapasFragmentFragment_to_itemsJuegoFragment"
+            app:destination="@id/itemsJuegoFragment" />
+        <action
+            android:id="@+id/action_mapasFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
+        <action
+            android:id="@+id/action_mapasFragment_to_comunidadJuegoFragment"
+            app:destination="@id/comunidadJuegoFragment" />
     </fragment>
 
     <fragment
@@ -66,6 +102,9 @@
         <action
             android:id="@+id/action_detalleUsuariosFragment_to_juegosFragment"
             app:destination="@id/juegosFragment" />
+        <action
+            android:id="@+id/action_detalleUsuariosFragment_to_inicioFragment"
+            app:destination="@id/inicioFragment" />
     </fragment>
 
     <fragment
@@ -110,6 +149,9 @@
     <action
         android:id="@+id/action_comunidadJuegoFragment_to_publicarFragment"
         app:destination="@id/publicarFragment" />
+    <action
+        android:id="@+id/action_comunidadJuegoFragment_to_mapasFragment"
+        app:destination="@id/mapasFragment" />
     <argument
         android:name="idJuego"
         app:argType="integer" />
@@ -119,6 +161,9 @@
         android:name="com.example.wikiver01.PublicarFragment"
         android:label="Publicacion"
         tools:layout="@layout/fragment_publicar"/>
+    <action
+        android:id="@+id/action_publicarFragment_to_inicioFragment"
+        app:destination="@id/inicioFragment" />
     <argument
         android:name="idComunidad"
         app:argType="integer" />
@@ -163,6 +208,9 @@
         <action
             android:id="@+id/action_itemsJuegoFragment_to_comunidadJuegoFragment"
             app:destination="@id/comunidadJuegoFragment" />
+        <action
+            android:id="@+id/action_itemsJuegoFragment_to_mapasFragment"
+            app:destination="@id/mapasFragment" />
         <argument
             android:name="idJuego"
             app:argType="integer" />

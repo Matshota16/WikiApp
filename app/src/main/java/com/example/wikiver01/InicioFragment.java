@@ -18,12 +18,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
 import com.example.wikiver01.api.RetrofitCliente;
 import com.example.wikiver01.api.WikiApiInterface;
 import com.example.wikiver01.modelos.Juegos;
 import com.example.wikiver01.modelos.Publicacion;
+import com.example.wikiver01.modelos.info;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +40,8 @@ public class InicioFragment extends Fragment {
 
     private static final String TAG = "InicioFragment";
     private Button verJuegos;
-
-    private ImageButton btnIniciarSesion;
+    private ImageButton btnIniciarSesion, btnJuegos;
+    private TextView tvPublicaciones, tvJuegos;
     private RecyclerView recyclerComunidadReciente, recyclerJuegosDestacados;
     private com.example.wikiver01.adaptadores.PublicacionAdapter adapterP;
     private com.example.wikiver01.adaptadores.JuegosAdapter adapterJ;
@@ -58,7 +61,11 @@ public class InicioFragment extends Fragment {
         recyclerJuegosDestacados = view.findViewById(R.id.recyclerJuegosDestacados);
         verJuegos = view.findViewById(R.id.verJuegos);
 
+        tvJuegos = view.findViewById(R.id.tvJuegos);
+        tvPublicaciones = view.findViewById(R.id.tvPublicaciones);
+
         btnIniciarSesion = view.findViewById(R.id.btnIniciarSesion);
+        btnJuegos = view.findViewById(R.id.btnJuegos);
 
         recyclerComunidadReciente.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerJuegosDestacados.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -82,6 +89,13 @@ public class InicioFragment extends Fragment {
 
         });
 
+        btnJuegos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Navigation.findNavController(v).navigate(R.id.action_inicioFragment_to_juegosFragment);
+            }
+        });
+
         verJuegos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -93,6 +107,21 @@ public class InicioFragment extends Fragment {
         WikiApiInterface api = RetrofitCliente.obtener().create(WikiApiInterface.class);
 
         Call<List<Juegos>> call = api.obtenerJuegos();
+
+        Call<info> call2 = api.obtenerInfo();
+
+        call2.enqueue(new Callback<info>() {
+            @Override
+            public void onResponse(Call<info> call, Response<info> response) {
+                mostrarDetalles((info) response.body());
+            }
+
+            @Override
+            public void onFailure(Call<info> call, Throwable t) {
+                Toast.makeText(getContext(), "Error de red: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                Log.e(TAG, "Error de conexión o red", t);
+            }
+        });
 
         call.enqueue(new Callback<List<Juegos>>() {
             @Override
@@ -118,7 +147,7 @@ public class InicioFragment extends Fragment {
         });
 
         Call<List<Publicacion>> call1 =
-                api.obtenerPublicacionDeComunidadPorId(1);
+                api.publicacionesPopulares();
 
         call1.enqueue(new Callback<List<Publicacion>>() {
             @Override
@@ -145,6 +174,11 @@ public class InicioFragment extends Fragment {
 
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_inicio, container, false);
+    }
+
+    private void mostrarDetalles(info inf) {
+        tvJuegos.setText(String.valueOf(inf.getTotal_juegos()));
+        tvPublicaciones.setText(String.valueOf(inf.getTotal_publicaciones()));
     }
 }
 

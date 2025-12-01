@@ -15,6 +15,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,6 +36,8 @@ public class PublicarFragment extends Fragment {
     private EditText etTituloPublicacion, etContenidoPublicacion;
     private Button btnPublicar;
 
+    private ImageButton btnIrInicio, btnRegresar;
+
     public PublicarFragment() {
         // Required empty public constructor
     }
@@ -51,12 +54,22 @@ public class PublicarFragment extends Fragment {
 
         etTituloPublicacion = view.findViewById(R.id.etTituloPublicacion);
         etContenidoPublicacion = view.findViewById(R.id.etContenidoPublicacion);
+        btnRegresar = view.findViewById(R.id.btnRegresar);
+        btnIrInicio = view.findViewById(R.id.btnIrInicio);
         btnPublicar = view.findViewById(R.id.btnPublicar);
 
         idComunidad = getArguments().getInt("idComunidad", -1);
 
         SharedPreferences sp = getActivity().getSharedPreferences("Usuario", MODE_PRIVATE);
         int idusuario = sp.getInt("idUsuario", -1);
+
+        btnIrInicio.setOnClickListener(v -> {
+            Navigation.findNavController(v).navigate(R.id.action_publicarFragment_to_inicioFragment);
+        });
+
+        btnRegresar.setOnClickListener(v -> {
+            Navigation.findNavController(v).popBackStack();
+        });
 
         btnPublicar.setOnClickListener(v -> {
 

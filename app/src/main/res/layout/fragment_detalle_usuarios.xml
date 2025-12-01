@@ -19,16 +19,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageButton
-            android:id="@+id/btnRegresar"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="Regresar"
-            android:background="@android:color/transparent"
-            android:padding="12dp"
-            android:scaleType="fitCenter"
-            app:srcCompat="@drawable/regresar_24"
-            app:tint="@android:color/white"/>
 
         <TextView
             android:id="@+id/txtTituloNavbar"
@@ -132,6 +122,8 @@
         android:paddingBottom="16dp"/>
 
     <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -154,15 +146,26 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless">
 
-            <ImageButton
-                android:id="@+id/btnVerInicioIcon"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@android:color/transparent"
-                android:contentDescription="Inicio"
-                android:scaleType="fitCenter"
-                app:srcCompat="@drawable/outline_home_24"
-                app:tint="#60A5FA" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#2DD4BF"
+                android:layout_marginBottom="2dp">
+
+                <ImageButton
+                    android:id="@+id/btnVerInicioIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:contentDescription="Inicio"
+                    android:scaleType="centerInside"
+                    app:srcCompat="@drawable/outline_home_24"
+                    app:tint="#1F2937"
+                    android:padding="8dp"/>
+
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvVerInicioText"
@@ -170,10 +173,46 @@
                 android:layout_height="wrap_content"
                 android:text="Inicio"
                 android:textSize="10sp"
-                android:textColor="#60A5FA"
+                android:textColor="#2DD4BF"
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/tabJuegos"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingVertical="4dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless">
+
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginBottom="2dp" />
+
+            <ImageButton
+                android:id="@+id/btnJuegos"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="Perfil"
+                android:background="@android:color/transparent"
+                android:scaleType="fitCenter"
+                android:layout_marginTop="-40dp"
+                app:srcCompat="@drawable/games"
+                app:tint="#9CA3AF"/>
+
+            <TextView
+                android:id="@+id/tvGamesText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Juegos"
+                android:textSize="10sp"
+                android:textColor="#9CA3AF" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/tabPerfil"
@@ -187,6 +226,11 @@
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless">
 
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginBottom="2dp" />
+
             <ImageButton
                 android:id="@+id/btnIniciarSesion"
                 android:layout_width="32dp"
@@ -194,8 +238,9 @@
                 android:contentDescription="Perfil"
                 android:background="@android:color/transparent"
                 android:scaleType="fitCenter"
+                android:layout_marginTop="-40dp"
                 app:srcCompat="@drawable/baseline_account_circle_24"
-                app:tint="@android:color/white"/>
+                app:tint="#9CA3AF"/>
 
             <TextView
                 android:id="@+id/tvPerfilText"
@@ -203,7 +248,7 @@
                 android:layout_height="wrap_content"
                 android:text="Perfil"
                 android:textSize="10sp"
-                android:textColor="@android:color/white" />
+                android:textColor="#9CA3AF" />
         </LinearLayout>
     </LinearLayout>
 

@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageButton;
 
 import com.davemorrissey.labs.subscaleview.ImageSource;
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
@@ -16,6 +18,9 @@ import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
 public class MapasFragment extends Fragment {
 
     private SubsamplingScaleImageView mapaView;
+    private ImageButton btnIrInicio;
+
+    private Button btnVerItems, btnVerComunidad;
 
     public MapasFragment() {
         // Required empty public constructor

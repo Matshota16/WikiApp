@@ -38,7 +38,6 @@
             app:layout_constraintStart_toEndOf="@id/imageViewEnemigoIcono"
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="Guardián de Cuernos" />
-        +
         <TextView
             android:id="@+id/txtDificultadEnemigo"
             android:layout_width="0dp"
